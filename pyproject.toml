@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phronic-autocompile"
+dynamic = ["version"]
+description = "Whole-graph PyTorch inference compilation with native HIP kernels and TorchInductor selection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["filelock", "sympy", "torch>=2.6"]
+keywords = ["pytorch", "compiler", "hip", "rocm", "inference", "autotuning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/phronic/autocompile"
+Issues = "https://github.com/phronic/autocompile/issues"
+
+[project.optional-dependencies]
+mimo = ["safetensors", "tokenizers"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "autocompile.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["autocompile", "autocompile.*"]
+
+[tool.setuptools.package-data]
+autocompile = ["kernels/*.hip", "py.typed"]
+
+[tool.ruff]
+line-length = 120

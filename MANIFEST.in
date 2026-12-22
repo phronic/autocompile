@@ -1,0 +1,5 @@
+recursive-include tests *.py
+recursive-include benchmarks *.py
+prune dist
+prune build
+global-exclude *.py[cod] *.so *.hsaco
